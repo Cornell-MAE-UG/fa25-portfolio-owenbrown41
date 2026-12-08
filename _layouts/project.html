@@ -3,25 +3,26 @@ layout: default
 ---
 <article class="project">
   <header class="project-head wrap">
-    <a class="back mono" href="{{ '/' | relative_url }}#work">&larr; All work</a>
-    <p class="eyebrow mono">
+    <a class="back" href="{{ '/' | relative_url }}#work">&larr; Index of projects</a>
+    <p class="eyebrow">
       {% if page.course %}<span>{{ page.course }}</span>{% endif %}
       {% if page.term %}<span>{{ page.term }}</span>{% endif %}
       {% if page.status %}<span class="status">{{ page.status }}</span>{% endif %}
     </p>
-    <h1 class="project-title">{{ page.title }}</h1>
-    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    <h1 class="project-title">{{ page.headline | default: page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.dek | default: page.description }}</p>{% endif %}
+    {% if page.role %}<p class="role">{{ page.role }}</p>{% endif %}
     {% if page.technologies %}
-    <ul class="tags" aria-label="Tools used">
+    <ul class="tags" aria-label="Tools and methods">
       {% for t in page.technologies %}<li>{{ t }}</li>{% endfor %}
     </ul>
     {% endif %}
   </header>
 
   {% if page.image %}
-  <figure class="project-hero wrap-wide">
+  <figure class="project-hero wrap">
     <img src="{{ page.image | relative_url }}" alt="{{ page.imagealt | default: page.title }}">
-    {% if page.imagecaption %}<figcaption class="mono">{{ page.imagecaption }}</figcaption>{% endif %}
+    {% if page.imagecaption %}<figcaption>{{ page.imagecaption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
 
@@ -29,7 +30,7 @@ layout: default
   <dl class="stats wrap">
     {% for s in page.stats %}
     <div class="stat">
-      <dt class="mono">{{ s.label }}</dt>
+      <dt>{{ s.label }}</dt>
       <dd><span class="stat-value">{{ s.value }}</span>{% if s.unit %}<span class="stat-unit">{{ s.unit }}</span>{% endif %}</dd>
       {% if s.note %}<p class="stat-note">{{ s.note }}</p>{% endif %}
     </div>
@@ -42,6 +43,6 @@ layout: default
   </div>
 
   <nav class="project-foot wrap" aria-label="Projects">
-    <a class="btn" href="{{ '/' | relative_url }}#work">&larr; Back to all work</a>
+    <a class="btn" href="{{ '/' | relative_url }}#work">&larr; Back to the index</a>
   </nav>
 </article>

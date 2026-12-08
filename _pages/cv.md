@@ -3,8 +3,9 @@ layout: default
 title: Curriculum Vitae
 permalink: /cv/
 ---
+<div class="wrap">
 <section class="section section-first">
-  <div class="wrap">
+  <div>
     <div class="section-head">
       <h1 class="section-title">Curriculum vitae</h1>
       <a class="btn btn-solid" href="{{ '/assets/Owen Brown Resume (3).pdf' | relative_url }}" download>Download PDF</a>
@@ -16,3 +17,4 @@ permalink: /cv/
     </div>
   </div>
 </section>
+</div>

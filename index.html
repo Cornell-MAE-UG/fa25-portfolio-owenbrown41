@@ -3,104 +3,117 @@ layout: default
 title: Owen Brown
 body_class: home
 ---
-<section class="hero hero-banner" style="--banner: url('{{ '/assets/images/banner-row.jpg' | relative_url }}')">
-  <div class="wrap hero-copy">
-    <p class="eyebrow mono"><span>Mechanical Engineering</span><span>Cornell University</span><span>Class of 2028</span></p>
-    <h1 class="hero-title">Owen<br>Brown</h1>
-    <p class="hero-lede">Hi my name is Owen Brown, I am a junior pursuing my B.S. in mechanical engineering at Cornell. I also row on the lightweight crew team and sing a capella with The Men of Last Call.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="#work">See my work</a>
-      <a class="btn btn-light" href="{{ '/cv/' | relative_url }}">Read my CV</a>
-    </div>
-  </div>
-</section>
+{% assign projects = site.projects | sort: "order" %}
+{% assign lead = projects | where: "featured", true | first %}
 
-<section id="work" class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="section-title">Selected work</h2>
-      <p class="mono muted">Simulation, design, and dissection</p>
+<div class="wrap">
+
+  <section class="author-note" aria-label="Introduction">
+    <p>Hi my name is Owen Brown, I am a junior pursuing my B.S. in mechanical engineering at Cornell. I also row on the lightweight crew team and sing a capella with The Men of Last Call.</p>
+  </section>
+
+  {% if lead %}
+  <section class="lead" aria-labelledby="lead-title">
+    <div class="lead-copy">
+      <p class="kicker">Lead study{% if lead.course %} · {{ lead.course }}{% endif %}</p>
+      <h1 class="lead-title" id="lead-title"><a href="{{ lead.url | relative_url }}">{{ lead.headline | default: lead.title }}</a></h1>
+      <p class="lead-dek">{{ lead.dek | default: lead.description }}</p>
+      {% if lead.role %}<p class="lead-role">{{ lead.role }}</p>{% endif %}
+      <a class="read-more" href="{{ lead.url | relative_url }}">Read the full study &rarr;</a>
     </div>
-    {% assign projects = site.projects | sort: "order" %}
-    <ol class="cards">
+    {% if lead.pulls %}
+    <dl class="pulls">
+      {% for s in lead.pulls %}
+      <div><dt>{{ s.value }}</dt><dd>{{ s.label }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </section>
+  {% if lead.image %}
+  <figure class="lead-figure">
+    <img src="{{ lead.image | relative_url }}" alt="{{ lead.imagealt | default: lead.title }}">
+    {% if lead.imagecaption %}<figcaption>Fig. 1 — {{ lead.imagecaption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  {% endif %}
+
+  <section id="work" class="section">
+    <div class="section-head">
+      <h2 class="section-title">Index of projects</h2>
+      <p class="muted">Simulation, design, and dissection</p>
+    </div>
+    <ol class="index">
       {% for p in projects %}
-      <li class="card">
-        <a class="card-link" href="{{ p.url | relative_url }}">
-          <div class="card-media">
-            {% if p.image %}
-            <img src="{{ p.card_image | default: p.image | relative_url }}" alt="" loading="lazy">
-            {% elsif p.art == "flow" %}
-            {% include flow-art.svg %}
-            {% else %}
-            {% include linkage-art.svg %}
-            {% endif %}
-            {% if p.status %}<span class="pill mono">{{ p.status }}</span>{% endif %}
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono"><span class="card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{% if p.course %} · {{ p.course }}{% endif %}{% if p.term %} · {{ p.term }}{% endif %}</p>
-            <h3 class="card-title">{{ p.title }}</h3>
-            <p class="card-text">{{ p.description }}</p>
-            <span class="card-cta mono">Open project &rarr;</span>
-          </div>
+      <li>
+        <a href="{{ p.url | relative_url }}">
+          <span class="index-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span>
+            <span class="index-title">{{ p.title }}{% if p.status %} <em class="index-status">— {{ p.status | downcase }}</em>{% endif %}</span>
+            <span class="index-text">{{ p.description }}</span>
+          </span>
+          <span class="index-meta">{{ p.course }}<br>{{ p.term }}</span>
         </a>
       </li>
       {% endfor %}
     </ol>
-  </div>
-</section>
+  </section>
 
-<section id="last-call" class="section section-music">
-  <div class="wrap music-grid">
-    <figure class="music-photo">
-      <img src="{{ '/assets/images/last-call-concert.jpg' | relative_url }}" alt="Last Call A Cappella singers performing on stage in black and white" loading="lazy">
-      <figcaption class="mono">Last Call A Cappella in concert</figcaption>
-    </figure>
-    <div class="music-copy">
-      <p class="eyebrow mono"><span>Beyond engineering</span><span>Since 2024</span></p>
-      <h2 class="section-title">Last Call A&nbsp;Cappella</h2>
-      <p class="music-lede">I sing with Last Call, an all-male a cappella group at Cornell, and serve as its marketing chair. I also arrange music for the group.</p>
-      <div class="music-blocks">
-        <div class="music-block">
-          <h3 class="mono">Arrangements</h3>
-          <ul>
-            <li><strong>&ldquo;Brandy (You&rsquo;re a Fine Girl)&rdquo;</strong> <span class="tag-done mono">Fall 2026</span></li>
-            <li>More arrangements in the works <span class="tag-wip mono">In progress</span></li>
-          </ul>
-        </div>
-        <div class="music-block">
-          <h3 class="mono">Concerts</h3>
-          <ul>
-            <li>End-of-semester concerts at Alice Statler Auditorium</li>
-            <li>Performances around Ithaca with local restaurants and other groups</li>
-          </ul>
-        </div>
-        <div class="music-block">
-          <h3 class="mono">Philanthropy</h3>
-          <ul>
-            <li>A philanthropy dinner put on and run by the Men of Last Call, with the money raised going to the <strong>Food Bank of the Southern Tier</strong></li>
-            <li>Collaborations with Ithaca restaurants and community groups</li>
-          </ul>
+  <section id="last-call" class="section">
+    <div class="music-grid">
+      <figure class="music-photo">
+        <img src="{{ '/assets/images/last-call-concert.jpg' | relative_url }}" alt="Last Call A Cappella singers performing on stage in black and white" loading="lazy">
+        <figcaption>Last Call A Cappella in concert.</figcaption>
+      </figure>
+      <div class="music-copy">
+        <p class="kicker">Beyond engineering · Since 2024</p>
+        <h2 class="section-title">Last Call A&nbsp;Cappella</h2>
+        <p class="music-lede">I sing with Last Call, an all-male a cappella group at Cornell, and serve as its marketing chair. I also arrange music for the group.</p>
+        <div class="music-blocks">
+          <div class="music-block">
+            <h3>Arrangements</h3>
+            <ul>
+              <li><strong>&ldquo;Brandy (You&rsquo;re a Fine Girl)&rdquo;</strong> <span class="tag-done">Fall 2026</span></li>
+              <li>More arrangements in the works <span class="tag-wip">in progress</span></li>
+            </ul>
+          </div>
+          <div class="music-block">
+            <h3>Concerts</h3>
+            <ul>
+              <li>End-of-semester concerts at Alice Statler Auditorium</li>
+              <li>Performances around Ithaca with local restaurants and other groups</li>
+            </ul>
+          </div>
+          <div class="music-block">
+            <h3>Philanthropy</h3>
+            <ul>
+              <li>A philanthropy dinner put on and run by the Men of Last Call, with the money raised going to the <strong>Food Bank of the Southern Tier</strong></li>
+              <li>Collaborations with Ithaca restaurants and community groups</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="about" class="section section-about">
-  <div class="wrap about-grid">
-    <div class="about-side">
-      <h2 class="section-title">About</h2>
-      <img class="about-photo" src="{{ '/assets/images/DSC06537-Enhanced-NR.jpg' | relative_url }}" alt="Owen rowing for Cornell lightweight crew" loading="lazy">
+  <section id="about" class="section">
+    <div class="about-grid">
+      <div class="about-side">
+        <h2 class="section-title">About</h2>
+        <img class="about-photo" src="{{ '/assets/images/DSC06537-Enhanced-NR.jpg' | relative_url }}" alt="Owen rowing for Cornell lightweight crew" loading="lazy">
+      </div>
+      <div>
+        <div class="about-copy">
+          <p>I'm a junior studying mechanical engineering at Cornell, class of 2028. I row on the men's lightweight crew team.</p>
+          <p>I've spent the last two summers coaching. In 2025 I was head coach at the Anchorage Rowing Association in Alaska, running a program of about 50 rowers. In 2026 I came home to coach the varsity boys at Princeton National Rowing Association, the junior program I grew up rowing for.</p>
+          <p>Outside of class and the boathouse, I sing with Last Call and spend as much time outdoors as I can.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>B.S. Mechanical Engineering, Cornell '28</dd></div>
+          <div><dt>Tools</dt><dd>Fusion 360, Ansys Workbench, MATLAB, Simulink, Python</dd></div>
+          <div><dt>Coaching</dt><dd>Anchorage Rowing Association (2025) · Princeton National Rowing Association (2026)</dd></div>
+        </dl>
+      </div>
     </div>
-    <div class="about-copy">
-      <p>I'm a junior studying mechanical engineering at Cornell, class of 2028. I row on the men's lightweight crew team.</p>
-      <p>I've spent the last two summers coaching. In 2025 I was head coach at the Anchorage Rowing Association in Alaska, running a program of about 50 rowers. In 2026 I came home to coach the varsity boys at Princeton National Rowing Association, the junior program I grew up rowing for.</p>
-      <p>Outside of class and the boathouse, I sing with Last Call and spend as much time outdoors as I can.</p>
-    </div>
-    <dl class="facts">
-      <div><dt class="mono">Studying</dt><dd>B.S. Mechanical Engineering, Cornell '28</dd></div>
-      <div><dt class="mono">Tools</dt><dd>Fusion 360, Ansys Workbench, MATLAB, Simulink, Python</dd></div>
-      <div><dt class="mono">Coaching</dt><dd>Anchorage Rowing Association (2025) · Princeton National Rowing Association (2026)</dd></div>
-    </dl>
-  </div>
-</section>
+  </section>
+
+</div>

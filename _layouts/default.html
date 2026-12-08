@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   {% seo %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body class="{{ page.body_class | default: 'page' }}">
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">{{ site.name }}</span>
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="{{ '/' | relative_url }}#work" {% if page.url contains '/projects/' %}aria-current="page"{% endif %}>Work</a>
-        <a href="{{ '/' | relative_url }}#about">About</a>
-        <a href="{{ '/cv/' | relative_url }}" {% if page.url == '/cv/' %}aria-current="page"{% endif %}>CV</a>
-      </nav>
+    <div class="wrap">
+      <div class="header-inner">
+        <a class="brand" href="{{ '/' | relative_url }}">{{ site.name }}</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="{{ '/' | relative_url }}#work" {% if page.url contains '/projects/' %}aria-current="page"{% endif %}>Projects</a>
+          <a href="{{ '/' | relative_url }}#last-call">Last Call</a>
+          <a href="{{ '/' | relative_url }}#about">About</a>
+          <a href="{{ '/cv/' | relative_url }}" {% if page.url == '/cv/' %}aria-current="page"{% endif %}>CV</a>
+        </nav>
+      </div>
+      <div class="masthead-rule"></div>
+      <p class="dateline"><span>An engineering notebook</span><span>Mechanical Engineering · Cornell University</span><span>Class of 2028</span></p>
     </div>
   </header>
 
@@ -34,9 +36,9 @@
     <div class="wrap footer-inner">
       <div>
         <p class="footer-name">{{ site.name }}</p>
-        <p class="mono muted">Mechanical Engineering · Cornell University · Class of 2028</p>
+        <p class="footer-meta">Mechanical Engineering · Cornell University · Class of 2028</p>
       </div>
-      <div class="footer-links mono">
+      <div class="footer-links">
         <a href="mailto:obb22@cornell.edu">obb22@cornell.edu</a>
         <a href="{{ '/cv/' | relative_url }}">CV</a>
         <a href="{{ '/projects/' | relative_url }}">All projects</a>
