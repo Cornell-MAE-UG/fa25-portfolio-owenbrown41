@@ -5,7 +5,7 @@ featured: true
 title: "Taming the Sway: A Skyscraper's Tuned Mass Damper"
 headline: How a 660-tonne pendulum keeps a skyscraper still
 dek: I modeled a tall tower and its tuned mass damper in state space, then showed why tuning the pendulum's length to within a few percent matters as much as its size.
-role: "My part: equations of motion, linearization, and modal and frequency analysis. Teammate Luca Welle designed the active control."
+role: "MAE 3260 group project. This page covers my part: the equations of motion, linearization, state-space model, damper tuning, and modal and frequency analysis."
 pulls:
   - value: "50 → 8.7"
     label: Peak sway amplification, bare tower vs. tuned damper
@@ -16,7 +16,7 @@ pulls:
 description: A state-space model of a tall building with a pendulum damper like the one in Taipei 101. I derived and linearized the equations of motion, tuned the pendulum, and showed how it cuts the building's resonant sway about six-fold.
 course: MAE 3260
 term: Fall 2026
-technologies: [MATLAB, State-space modeling, Linearization, Eigenvalue analysis, Frequency response, Feedback control]
+technologies: [MATLAB, Lagrangian mechanics, Linearization, State-space modeling, Eigenvalue analysis, Frequency response]
 image: /assets/images/tmd/resonance.png
 card_image: /assets/images/tmd/card.jpg
 imagealt: Dynamic amplification of building sway versus frequency. The bare building peaks at 50; with the tuned pendulum the peak splits into two peaks near 8.7.
@@ -104,24 +104,11 @@ Very. I reran the analysis with the pendulum tuned 10% too low and 10% too high 
 
 <div class="fig fig-wide"><img src="{{ '/assets/images/tmd/tuning.png' | relative_url }}" alt="Sway amplification for the optimally tuned pendulum and for pendulums tuned 10 percent low and high" loading="lazy"><p class="cap"><span class="fig-num">FIG. 04</span>A 10% tuning error roughly doubles the peak sway.</p></div>
 
-## Adding feedback (Luca's half)
-
-That sensitivity is why we tried active control. Luca added an actuator between the building and the pendulum and fed back the building's sway. Proportional control moved the two peaks away from the building's frequency and cut sway under resonant wind from 2.78 cm to 0.65 cm with about 13 kN of force. Derivative feedback backfired: because the actuator pushes the building and pendulum equally hard, damping one mode undamped the other.
-
-<div class="table-scroll"><table class="spec">
-<thead><tr><th>Wind at the building's natural frequency</th><th class="num">Bare</th><th class="num">Passive damper</th><th class="num">Active (P)</th></tr></thead>
-<tbody>
-<tr><td>Peak sway amplification</td><td class="num">50.0</td><td class="num">8.72</td><td class="num">6.75</td></tr>
-<tr class="hl"><td>Building sway amplitude</td><td class="num">18.7 cm</td><td class="num">2.78 cm</td><td class="num">0.65 cm</td></tr>
-<tr><td>Actuator force</td><td class="num">–</td><td class="num">–</td><td class="num">13 kN</td></tr>
-</tbody>
-</table></div>
-
 ## What I learned
 
 - **Linearization isn't just a math trick.** Once linearized, the pendulum is just a spring set by its length, which made the design choice obvious.
 - **Eigenvalues tell you most of the story** before you run a single simulation. The pole map predicted the split, softened resonance before I plotted the frequency response.
-- **Optimal is fragile.** The best passive design loses half its benefit with a 10% tuning error, which is a good argument for feedback.
+- **Optimal is fragile.** The best passive design loses half its benefit with a 10% tuning error, so real dampers need careful tuning and periodic re-checks.
 - **Write code that runs anywhere.** My first version needed MATLAB's Control System Toolbox, which my laptop didn't have, so I rewrote the frequency response, mode table and simulations in core MATLAB.
 
-<div class="note"><span class="mono">Code</span><p>Download the MATLAB: <a href="{{ '/assets/files/TMD_PartA.m' | relative_url }}">TMD_PartA.m</a> (my modeling and resonance analysis) and <a href="{{ '/assets/files/TMD_PartB.m' | relative_url }}">TMD_PartB.m</a> (control and simulation). Core MATLAB only, no toolboxes.</p></div>
+<div class="note"><span class="mono">Code</span><p>Download my MATLAB: <a href="{{ '/assets/files/TMD_PartA.m' | relative_url }}">TMD_PartA.m</a>. It builds the model, tunes the damper and makes every figure on this page. Core MATLAB only, no toolboxes.</p></div>
